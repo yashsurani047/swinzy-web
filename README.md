@@ -22,3 +22,4 @@ npm run build && npm start   # production
 4. In Play Console use: Privacy policy URL = `/privacy-policy`, Account deletion URL = `/delete-account`.
 
 Screenshots live in `public/screens`, logo in `public/logo.png`.
+# swinzy-web
