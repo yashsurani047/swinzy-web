@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "WebFetch(domain:www.snabbit.com)",
+      "Bash(grep -n -A12 \"^## \\\\`qualities\\\\`\\\\|qualities\" node_modules/next/dist/docs/01-app/03-api-reference/02-components/image.md)",
+      "Bash(pkill -f \"next start -p 3123\")",
+      "Bash(python3 -c \"import PIL; print\\(PIL.__version__\\)\")",
+      "Bash(md5 -q app/icon.png public/logo.png)",
+      "Bash(mkdir -p /tmp/swz-icons)",
+      "Bash(python3 -I -)"
+    ]
+  }
+}
