@@ -4,6 +4,7 @@ import Phone from "@/components/Phone";
 import Reveal from "@/components/Reveal";
 import Faq from "@/components/Faq";
 import TiffinScroll from "@/components/TiffinScroll";
+import EcosystemShowcase from "@/components/EcosystemShowcase";
 import { Arcs } from "@/components/Arcs";
 import { PlayStoreButton, AppStoreButton } from "@/components/StoreButton";
 import { FAQS } from "@/lib/faqs";
@@ -11,7 +12,7 @@ import { SITE } from "@/lib/site";
 
 const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
 
-const ticker = ["Fresh home-cooked tiffin", "Dining passes", "Regular • Swaminarayan • Jain", "1 day to 1 year plans", "Pick your range: 1–10 km", "Secure payments by Razorpay", "Pure Veg kitchens"];
+const ticker = ["Fresh home-cooked tiffin", "Dining passes", "Kitchen & restaurant partners", "Swinzy Delivery rider app", "Regular • Swaminarayan • Jain", "1 day to 1 year plans", "Pick your range: 1–10 km", "Secure payments by Razorpay", "Pure Veg kitchens"];
 
 const steps = [
   { n: "01", title: "Choose your kitchen", text: "Set your range from 1 to 10 km or search a dish or price. Browse kitchens near you.", img: "km" },
@@ -64,7 +65,7 @@ export default function Home() {
               </Link>
             </div>
             <dl style={d(400)} className="rise mx-auto mt-12 grid max-w-lg grid-cols-3 divide-x divide-line rounded-2xl bg-white py-5 ring-1 ring-line lg:mx-0">
-              {[["1–10 km", "Search range"], ["3", "Meal types"], ["1 day–1 yr", "Plans"]].map(([a, b]) => (
+              {[["1–10 km", "Search range"], ["3 Apps", "Customer • Partner • Rider"], ["1 day–1 yr", "Plans"]].map(([a, b]) => (
                 <div key={b} className="px-3 text-center"><dt className="text-lg font-bold text-ink sm:text-2xl">{a}</dt><dd className="mt-1 text-xs text-muted sm:text-sm">{b}</dd></div>
               ))}
             </dl>
@@ -152,11 +153,77 @@ export default function Home() {
               <div className="mt-10 w-[46%] max-w-[240px]"><Phone src="dpass" alt="Dining pass durations and prices" /></div>
             </Reveal>
           </div>
+
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <Reveal className="flex justify-center gap-4 rounded-[28px] bg-surface px-6 pt-10 ring-1 ring-line sm:gap-6 sm:px-10">
+              <div className="w-[46%] max-w-[240px]"><Phone src="partner-dashboard" alt="Swinzy Partner dashboard with earnings and today's meal summary" /></div>
+              <div className="mt-10 w-[46%] max-w-[240px]"><Phone src="partner-orders" alt="Swinzy Partner live order queue" /></div>
+            </Reveal>
+            <Reveal delay={100}>
+              <span className="rounded-full bg-brand-soft px-4 py-1.5 text-sm font-bold text-brand">Kitchen, Restaurant &amp; Dining Partner App</span>
+              <h3 className="mt-5 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Built for kitchens &amp; dining venues</h3>
+              <p className="mt-4 text-lg leading-8 text-muted">Manage daily tiffin subscriptions, restaurant menus, and live customer orders from one partner dashboard. Go ON DUTY, publish Lunch &amp; Dinner dishes with offers, and track every rupee earned.</p>
+              <ul className="mt-6 space-y-3">
+                {[
+                  "Live earnings, active subscriptions & Today's Meal Summary",
+                  "Live Order Queue for incoming Requests & Running orders",
+                  "Menu builder with Safe Pickup, Home Delivery & Subscriptions",
+                  "Master Catalog extras (Dahi, Chaas) & Verified Documents",
+                ].map((t) => (
+                  <li key={t} className="flex gap-3 text-[15px] font-medium text-body"><Tick />{t}</li>
+                ))}
+              </ul>
+              <div className="mt-7">
+                <Link href="/partner" className="inline-flex items-center gap-2 rounded-xl bg-ink px-6 py-3.5 text-sm font-bold text-white transition hover:bg-black">
+                  Explore Partner App &amp; Apply <span aria-hidden>→</span>
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <Reveal className="order-2 lg:order-1">
+              <span className="rounded-full bg-amber-50 px-4 py-1.5 text-sm font-bold text-amber-700">Swinzy Delivery Partner App</span>
+              <h3 className="mt-5 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Fast, GPS-sorted tiffin deliveries</h3>
+              <p className="mt-4 text-lg leading-8 text-muted">Our dedicated Rider &amp; Partner App keeps every lunch and dinner dispatch moving on time. Tap START DUTY to go live and receive orders sorted by your nearest GPS route.</p>
+              <ul className="mt-6 space-y-3">
+                {[
+                  "One-tap START DUTY with live Active, Out & Done shift counts",
+                  "Auto-appears when kitchens mark orders 'Out for Delivery'",
+                  "Nearest GPS route sorting for faster multi-stop tiffin runs",
+                  "Verified rider & kitchen profile with Today's Deliveries log",
+                ].map((t) => (
+                  <li key={t} className="flex gap-3 text-[15px] font-medium text-body"><Tick />{t}</li>
+                ))}
+              </ul>
+              <div className="mt-7">
+                <Link href="/partner#delivery-partner" className="inline-flex items-center gap-2 rounded-xl bg-ink px-6 py-3.5 text-sm font-bold text-white transition hover:bg-black">
+                  Explore Delivery Partner App <span aria-hidden>→</span>
+                </Link>
+              </div>
+            </Reveal>
+            <Reveal delay={100} className="order-1 flex justify-center gap-4 rounded-[28px] bg-amber-50/70 px-6 pt-10 ring-1 ring-amber-200/60 sm:gap-6 sm:px-10 lg:order-2">
+              <div className="w-[46%] max-w-[240px]"><Phone src="delivery-home" alt="Swinzy Delivery active queue sorted by GPS route" /></div>
+              <div className="mt-10 w-[46%] max-w-[240px]"><Phone src="delivery-profile" alt="Swinzy Delivery partner profile and today's deliveries" /></div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 3-SIDE ECOSYSTEM EXPLORER */}
+      <section id="ecosystem" className="bg-surface py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Heading
+            eyebrow="3-Side Platform"
+            title="One connected ecosystem, three dedicated apps"
+            sub="Explore how Customers, Kitchen & Dining Partners, and Delivery Partners work together seamlessly across every meal."
+          />
+          <EcosystemShowcase initialSide="partner" />
         </div>
       </section>
 
       {/* PLANS */}
-      <section id="plans" className="bg-surface py-16 lg:py-24">
+      <section id="plans" className="bg-cream py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Heading eyebrow="Plans & meal types" title="Your routine, your plan, your food" sub="Book a single day or subscribe for as long as you like, with a preparation style that fits your family." />
           <Reveal className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">

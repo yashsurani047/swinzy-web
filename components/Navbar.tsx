@@ -54,7 +54,7 @@ export default function Navbar() {
       {open && (
         <div className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-white px-6 pb-10 pt-6 lg:hidden">
           <nav className="flex flex-col" aria-label="Mobile">
-            {[...NAV, { href: "/faq", label: "FAQ" }, { href: "/partner", label: "Become a kitchen partner" }].map((n) => (
+            {[...NAV, { href: "/faq", label: "FAQ" }].map((n) => (
               <Link key={n.href} href={n.href} onClick={() => setOpen(false)}
                 className="border-b border-line py-4 text-lg font-medium text-ink">
                 {n.label}

@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
 const pages = [
   ["About Us", "/about"],
   ["Contact Us", "/contact"],
-  ["Become a Kitchen Partner", "/partner"],
+  ["Kitchen, Dining & Delivery Partners", "/partner"],
   ["FAQ", "/faq"],
 ];
 const legal = [

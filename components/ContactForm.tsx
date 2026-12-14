@@ -6,7 +6,12 @@ type Variant = "contact" | "delete" | "partner";
 const copy: Record<Variant, { topics: string[]; msg: string; btn: string; extra?: string }> = {
   contact: { topics: ["General question", "Order or subscription help", "Payment or refund", "Dining pass", "Feedback", "Other"], msg: "How can we help?", btn: "Send message" },
   delete: { topics: ["Delete my account and data"], msg: "Anything we should know? (optional)", btn: "Submit deletion request" },
-  partner: { topics: ["Home kitchen / tiffin service", "Restaurant / café (dining passes)"], msg: "Tell us about your kitchen (cuisine, capacity, area)", btn: "Apply as partner", extra: "Kitchen / business name" },
+  partner: {
+    topics: ["Home kitchen / tiffin service", "Restaurant / café (dining passes)", "Delivery partner / rider"],
+    msg: "Tell us about your kitchen, restaurant, or delivery area (cuisine, capacity, city)",
+    btn: "Apply as partner",
+    extra: "Kitchen / restaurant / vehicle & area",
+  },
 };
 
 export default function ContactForm({ variant = "contact" }: { variant?: Variant }) {

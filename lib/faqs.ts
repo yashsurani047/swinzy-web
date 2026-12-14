@@ -10,5 +10,6 @@ export const FAQS: FaqItem[] = [
   { q: "Which payment methods do you accept?", a: "Payments are processed securely by Razorpay. Depending on availability, you can pay with UPI, cards, net banking and wallets. Swinzy does not store your card details." },
   { q: "How do I cancel or get a refund?", a: "Please read our Refund & Cancellation Policy for timelines and eligibility. For help with a specific order, contact support from the app or email us." },
   { q: "How can I delete my account?", a: "You can request account deletion from the Delete Account page on this website. We'll verify your request and remove your personal data as described in our Privacy Policy." },
-  { q: "I run a home kitchen. Can I join Swinzy?", a: "Yes! Visit the Become a kitchen partner page and tell us about your kitchen. Our team will get in touch with the next steps." },
+  { q: "I run a home kitchen or restaurant. Can I join Swinzy?", a: "Yes! Visit the Partners page to see the Swinzy Partner app features and submit your details. Home kitchens can offer daily tiffins and subscriptions, while restaurants can offer dining passes." },
+  { q: "How does the Swinzy Delivery Partner app work?", a: "Delivery partners tap START DUTY to go live in the Swinzy Delivery app. Whenever a kitchen marks an order 'Out for Delivery', it automatically appears in the Active tab sorted by the nearest GPS route." },
 ];
