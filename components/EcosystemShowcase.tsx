@@ -7,15 +7,29 @@ import { ECOSYSTEM_SIDES, type SideId } from "@/lib/ecosystem";
 
 export default function EcosystemShowcase({ initialSide = "partner" }: { initialSide?: SideId }) {
   const [activeId, setActiveId] = useState<SideId>(initialSide);
+  const [screenIdxBySide, setScreenIdxBySide] = useState<Record<SideId, number>>({
+    customer: 0,
+    partner: 0,
+    delivery: 0,
+  });
+
   const side = ECOSYSTEM_SIDES.find((s) => s.id === activeId) ?? ECOSYSTEM_SIDES[0];
+  const currentIdx = screenIdxBySide[side.id] ?? 0;
+  const activeScreen = side.screens[currentIdx] ?? side.screens[0];
+
+  const setScreenIdx = (idx: number) => {
+    const total = side.screens.length;
+    const next = ((idx % total) + total) % total;
+    setScreenIdxBySide((prev) => ({ ...prev, [side.id]: next }));
+  };
 
   return (
-    <div className="mt-12">
+    <div className="mt-10 sm:mt-12">
       {/* 3-side switcher */}
       <div
         role="tablist"
         aria-label="Swinzy 3-side platform apps"
-        className="mx-auto flex max-w-3xl flex-col gap-2 rounded-2xl bg-surface p-2 ring-1 ring-line sm:flex-row"
+        className="mx-auto grid max-w-3xl grid-cols-1 gap-2 rounded-2xl bg-white p-2 ring-1 ring-line sm:grid-cols-3"
       >
         {ECOSYSTEM_SIDES.map((item) => {
           const active = item.id === activeId;
@@ -26,33 +40,34 @@ export default function EcosystemShowcase({ initialSide = "partner" }: { initial
               role="tab"
               aria-selected={active}
               onClick={() => setActiveId(item.id)}
-              className={`flex flex-1 items-center justify-center gap-2.5 rounded-xl px-4 py-3.5 text-sm font-bold transition duration-200 ${
+              className={`flex items-center justify-center gap-2.5 rounded-xl px-4 py-3 text-sm font-bold transition duration-200 ${
                 active
-                  ? "bg-white text-ink shadow-sm ring-1 ring-black/5"
-                  : "text-muted hover:text-ink"
+                  ? "bg-ink text-white shadow-sm"
+                  : "text-muted hover:bg-surface hover:text-ink"
               }`}
             >
               <span
-                className={`grid h-6 w-6 place-items-center rounded-full text-xs font-bold ${
-                  active ? "bg-brand text-white" : "bg-white text-muted ring-1 ring-line"
+                className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold ${
+                  active ? "bg-brand text-white" : "bg-surface text-muted ring-1 ring-line"
                 }`}
               >
                 {item.step}
               </span>
-              <span>{item.tabLabel}</span>
+              <span className="truncate">{item.tabLabel}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Active side details + screenshot gallery */}
+      {/* Active side details + interactive phone preview */}
       <div
         role="tabpanel"
-        className="mt-8 overflow-hidden rounded-[28px] bg-white ring-1 ring-line shadow-[0_24px_60px_-32px_rgba(24,31,31,.2)]"
+        className="mt-6 overflow-hidden rounded-[28px] bg-white ring-1 ring-line shadow-[0_24px_60px_-32px_rgba(24,31,31,.18)] sm:mt-8"
       >
-        <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[1.05fr_1.15fr] lg:items-center lg:gap-12">
-          <div>
-            <div className="flex flex-wrap items-center gap-2.5">
+        <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-10">
+          {/* Left: Details & 2x2 capability grid */}
+          <div className="min-w-0 lg:col-span-7">
+            <div className="flex flex-wrap items-center gap-2">
               <span className={`rounded-full px-3.5 py-1 text-xs font-bold ${side.softBgClass} ${side.accentClass}`}>
                 {side.badge}
               </span>
@@ -61,23 +76,23 @@ export default function EcosystemShowcase({ initialSide = "partner" }: { initial
               </span>
             </div>
 
-            <h3 className="mt-5 text-2xl font-bold tracking-tight text-ink sm:text-4xl">
+            <h3 className="mt-4 text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-[2.25rem] lg:leading-[1.18]">
               {side.headline}
             </h3>
-            <p className="mt-4 text-base leading-7 text-muted sm:text-[17px]">
+            <p className="mt-3 max-w-2xl text-[15px] leading-7 text-muted sm:text-base">
               {side.description}
             </p>
 
-            <div className="mt-7 grid gap-4 sm:grid-cols-2">
+            <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
               {side.highlights.map((h) => (
-                <div key={h.title} className="rounded-2xl bg-surface p-4 ring-1 ring-line/80">
+                <div key={h.title} className="min-w-0 rounded-2xl bg-surface p-4 ring-1 ring-line/80">
                   <h4 className="text-sm font-bold text-ink">{h.title}</h4>
-                  <p className="mt-1.5 text-[13px] leading-6 text-muted">{h.detail}</p>
+                  <p className="mt-1 text-[13px] leading-6 text-muted">{h.detail}</p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-6 flex flex-wrap items-center gap-4">
               <Link
                 href={side.ctaHref}
                 className="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-bold text-white transition hover:bg-brand-deep"
@@ -86,29 +101,78 @@ export default function EcosystemShowcase({ initialSide = "partner" }: { initial
                 <span aria-hidden>→</span>
               </Link>
               <span className="text-xs font-medium text-muted">
-                {side.screens.length} live app screens shown
+                {side.screens.length} live app screens included
               </span>
             </div>
           </div>
 
-          {/* Horizontal screenshot strip for the selected side */}
-          <div className={`rounded-3xl ${side.softBgClass} p-5 sm:p-6`}>
-            <div className="mb-3 flex items-center justify-between px-1">
-              <p className="text-xs font-bold uppercase tracking-wider text-ink/70">
-                {side.appName} Screenshots
-              </p>
-              <p className="text-xs text-muted">Swipe to explore →</p>
+          {/* Right: Crisp interactive Phone stage */}
+          <div className={`min-w-0 rounded-3xl ${side.softBgClass} p-5 sm:p-7 lg:col-span-5`}>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-ink/70">
+                Screen {currentIdx + 1} of {side.screens.length}
+              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setScreenIdx(currentIdx - 1)}
+                  aria-label="Previous screen"
+                  className="grid h-8 w-8 place-items-center rounded-full bg-white text-ink ring-1 ring-black/10 transition hover:bg-ink hover:text-white"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setScreenIdx(currentIdx + 1)}
+                  aria-label="Next screen"
+                  className="grid h-8 w-8 place-items-center rounded-full bg-white text-ink ring-1 ring-black/10 transition hover:bg-ink hover:text-white"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
             </div>
-            <div className="no-scrollbar flex snap-x gap-4 overflow-x-auto pb-2 pt-1">
-              {side.screens.map((screen) => (
-                <figure key={screen.src} className="w-[185px] shrink-0 snap-center sm:w-[205px]">
-                  <Phone src={screen.src} alt={`${side.appName} – ${screen.label}`} />
-                  <figcaption className="mt-3 px-1">
-                    <p className="text-sm font-bold text-ink">{screen.label}</p>
-                    <p className="mt-0.5 text-xs leading-5 text-muted">{screen.caption}</p>
-                  </figcaption>
-                </figure>
-              ))}
+
+            <div className="mx-auto mt-5 w-[210px] sm:w-[235px]">
+              <Phone src={activeScreen.src} alt={`${side.appName} – ${activeScreen.label}`} />
+            </div>
+
+            <div className="mt-5 text-center">
+              <p className="text-base font-bold text-ink">{activeScreen.label}</p>
+              <p className="mx-auto mt-1 max-w-xs text-xs leading-5 text-muted">
+                {activeScreen.caption}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom full-width screen selector bar */}
+        <div className="border-t border-line bg-surface/60 px-5 py-4 sm:px-8 lg:px-10">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <span className="shrink-0 text-xs font-bold uppercase tracking-wider text-muted">
+              Browse {side.appName} screens:
+            </span>
+            <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-end sm:overflow-visible sm:pb-0">
+              {side.screens.map((screen, idx) => {
+                const isSelected = idx === currentIdx;
+                return (
+                  <button
+                    key={screen.src}
+                    type="button"
+                    onClick={() => setScreenIdx(idx)}
+                    className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                      isSelected
+                        ? "bg-ink text-white shadow-sm"
+                        : "bg-white text-body ring-1 ring-line hover:text-brand hover:ring-brand/30"
+                    }`}
+                  >
+                    {idx + 1}. {screen.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

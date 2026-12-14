@@ -138,7 +138,7 @@ export default function Home() {
           </div>
 
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <Reveal className="order-2 lg:order-1">
+            <Reveal className="order-2 min-w-0 lg:order-1">
               <span className="rounded-full bg-brand-soft px-4 py-1.5 text-sm font-bold text-brand">Dining mode</span>
               <h3 className="mt-5 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Dining passes for every day</h3>
               <p className="mt-4 text-lg leading-8 text-muted">Prefer eating out? Switch to Dining mode, find popular restaurants and book a pass. Eat daily, save more with longer passes.</p>
@@ -155,11 +155,11 @@ export default function Home() {
           </div>
 
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <Reveal className="flex justify-center gap-4 rounded-[28px] bg-surface px-6 pt-10 ring-1 ring-line sm:gap-6 sm:px-10">
+            <Reveal className="min-w-0 flex justify-center gap-4 rounded-[28px] bg-surface px-5 pt-8 ring-1 ring-line sm:gap-6 sm:px-10 sm:pt-10">
               <div className="w-[46%] max-w-[240px]"><Phone src="partner-dashboard" alt="Swinzy Partner dashboard with earnings and today's meal summary" /></div>
-              <div className="mt-10 w-[46%] max-w-[240px]"><Phone src="partner-orders" alt="Swinzy Partner live order queue" /></div>
+              <div className="mt-8 w-[46%] max-w-[240px] sm:mt-10"><Phone src="partner-orders" alt="Swinzy Partner live order queue" /></div>
             </Reveal>
-            <Reveal delay={100}>
+            <Reveal delay={100} className="min-w-0">
               <span className="rounded-full bg-brand-soft px-4 py-1.5 text-sm font-bold text-brand">Kitchen, Restaurant &amp; Dining Partner App</span>
               <h3 className="mt-5 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Built for kitchens &amp; dining venues</h3>
               <p className="mt-4 text-lg leading-8 text-muted">Manage daily tiffin subscriptions, restaurant menus, and live customer orders from one partner dashboard. Go ON DUTY, publish Lunch &amp; Dinner dishes with offers, and track every rupee earned.</p>
@@ -182,7 +182,7 @@ export default function Home() {
           </div>
 
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <Reveal className="order-2 lg:order-1">
+            <Reveal className="order-2 min-w-0 lg:order-1">
               <span className="rounded-full bg-amber-50 px-4 py-1.5 text-sm font-bold text-amber-700">Swinzy Delivery Partner App</span>
               <h3 className="mt-5 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Fast, GPS-sorted tiffin deliveries</h3>
               <p className="mt-4 text-lg leading-8 text-muted">Our dedicated Rider &amp; Partner App keeps every lunch and dinner dispatch moving on time. Tap START DUTY to go live and receive orders sorted by your nearest GPS route.</p>
@@ -202,9 +202,9 @@ export default function Home() {
                 </Link>
               </div>
             </Reveal>
-            <Reveal delay={100} className="order-1 flex justify-center gap-4 rounded-[28px] bg-amber-50/70 px-6 pt-10 ring-1 ring-amber-200/60 sm:gap-6 sm:px-10 lg:order-2">
+            <Reveal delay={100} className="order-1 min-w-0 flex justify-center gap-4 rounded-[28px] bg-amber-50/70 px-5 pt-8 ring-1 ring-amber-200/60 sm:gap-6 sm:px-10 sm:pt-10 lg:order-2">
               <div className="w-[46%] max-w-[240px]"><Phone src="delivery-home" alt="Swinzy Delivery active queue sorted by GPS route" /></div>
-              <div className="mt-10 w-[46%] max-w-[240px]"><Phone src="delivery-profile" alt="Swinzy Delivery partner profile and today's deliveries" /></div>
+              <div className="mt-8 w-[46%] max-w-[240px] sm:mt-10"><Phone src="delivery-profile" alt="Swinzy Delivery partner profile and today's deliveries" /></div>
             </Reveal>
           </div>
         </div>

@@ -156,8 +156,8 @@ export default function Page() {
             ))}
           </div>
 
-          <div className="mt-12 rounded-[28px] bg-white p-6 ring-1 ring-line sm:p-8">
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+          <div className="mt-12 overflow-hidden rounded-[28px] bg-white p-5 ring-1 ring-line sm:p-8">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-xl font-bold text-ink">Inside Swinzy Partner App</h3>
                 <p className="text-sm text-muted">All 7 live screens from dashboard and menu builder to live order queue and verification</p>
@@ -166,10 +166,10 @@ export default function Page() {
                 {PARTNER_SCREENS.length} Screens
               </span>
             </div>
-            <div className="no-scrollbar flex snap-x gap-5 overflow-x-auto pb-3 pt-1">
+            <div className="no-scrollbar flex snap-x gap-4 overflow-x-auto pb-3 pt-1 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:pb-0">
               {PARTNER_SCREENS.map((screen) => (
-                <figure key={screen.src} className="w-[200px] shrink-0 snap-center sm:w-[220px]">
-                  <div className="rounded-[2.4rem] bg-leaf-soft p-2.5">
+                <figure key={screen.src} className="w-[195px] shrink-0 snap-center sm:w-[215px] lg:w-auto lg:shrink">
+                  <div className="rounded-[2.2rem] bg-leaf-soft p-2.5 sm:rounded-[2.4rem]">
                     <Phone src={screen.src} alt={`Swinzy Partner – ${screen.label}`} />
                   </div>
                   <figcaption className="mt-3 px-1">
@@ -186,8 +186,8 @@ export default function Page() {
       {/* DELIVERY PARTNER SECTION */}
       <section id="delivery-partner" className="py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
-            <Reveal>
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
+            <Reveal className="min-w-0">
               <span className="rounded-full bg-amber-50 px-4 py-1.5 text-sm font-bold text-amber-700">
                 Swinzy Delivery — Rider &amp; Partner App
               </span>
@@ -200,7 +200,7 @@ export default function Page() {
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {deliveryCapabilities.map((item) => (
-                  <div key={item.title} className="rounded-2xl bg-surface p-5 ring-1 ring-line">
+                  <div key={item.title} className="min-w-0 rounded-2xl bg-surface p-5 ring-1 ring-line">
                     <h3 className="text-base font-bold text-ink">{item.title}</h3>
                     <p className="mt-1.5 text-sm leading-6 text-muted">{item.detail}</p>
                   </div>
@@ -208,16 +208,16 @@ export default function Page() {
               </div>
             </Reveal>
 
-            <Reveal delay={100} className="rounded-[28px] bg-amber-50/70 p-6 ring-1 ring-amber-200/60 sm:p-8">
-              <div className="mb-4 flex items-center justify-between">
+            <Reveal delay={100} className="min-w-0 overflow-hidden rounded-[28px] bg-amber-50/70 p-5 ring-1 ring-amber-200/60 sm:p-8">
+              <div className="mb-4 flex items-center justify-between gap-2">
                 <h3 className="text-lg font-bold text-ink">Swinzy Delivery App Screens</h3>
-                <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-amber-700 ring-1 ring-amber-200">
+                <span className="shrink-0 rounded-full bg-white px-3 py-1 text-xs font-bold text-amber-700 ring-1 ring-amber-200">
                   {DELIVERY_SCREENS.length} Screens
                 </span>
               </div>
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+              <div className="no-scrollbar flex snap-x gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:pb-0">
                 {DELIVERY_SCREENS.map((screen) => (
-                  <figure key={screen.src}>
+                  <figure key={screen.src} className="w-[190px] shrink-0 snap-center sm:w-auto sm:shrink">
                     <Phone src={screen.src} alt={`Swinzy Delivery – ${screen.label}`} />
                     <figcaption className="mt-3 px-1">
                       <p className="text-sm font-bold text-ink">{screen.label}</p>
